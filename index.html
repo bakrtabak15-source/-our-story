@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بكر & ملك - حكايتنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #0d0d0d;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* شاشة البداية */
+        #intro-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        #intro-screen h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        #intro-screen p {
+            color: #ffb3c6;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* المحتوى الرئيسي (مخفي في البداية) */
+        #main-content {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .header-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #ffb3c6;
+            margin-top: 20px;
+        }
+
+        /* العداد الزمني */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .time-box {
+            background-color: #1a1a1a;
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid #333;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff4d6d;
+        }
+
+        .time-box small {
+            color: #888;
+        }
+
+        /* مشغل الموسيقى */
+        .music-player {
+            background-color: #1a1a1a;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            border: 1px solid #333;
+        }
+
+        /* الكروت القلابة */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 200px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .flip-card-front {
+            background-color: #ff4d6d;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .flip-card-back {
+            background-color: #1a1a1a;
+            color: white;
+            transform: rotateY(180deg);
+            border: 1px solid #ff4d6d;
+            /* Placeholder for an image */
+            background-image: url('https://via.placeholder.com/150/1a1a1a/ff4d6d?text=صورة+هنا');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .flip-card-back p {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 5px;
+            border-radius: 5px;
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            margin: 0;
+        }
+
+        /* الرسالة الأخيرة */
+        .final-message {
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            line-height: 1.6;
+            border: 1px solid #333;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <h1>بكر & ملك</h1>
+        <p>✨ Our Eternal Love Story ✨</p>
+        <button class="btn" onclick="startExperience()">دوسي هنا 😂</button>
+    </div>
+
+    <div id="main-content">
+        <h2 class="header-title">حكايتنا ❤️</h2>
+        <p style="text-align: center; color: #888;">كل لحظة معاكي هي عمر جديد</p>
+
+        <div class="timer-grid">
+            <div class="time-box"><span id="years">0</span><small>سنة</small></div>
+            <div class="time-box"><span id="months">0</span><small>شهر</small></div>
+            <div class="time-box"><span id="days">0</span><small>يوم</small></div>
+            <div class="time-box"><span id="hours">0</span><small>ساعة</small></div>
+            <div class="time-box"><span id="minutes">0</span><small>دقيقة</small></div>
+            <div class="time-box"><span id="seconds">0</span><small>ثانية</small></div>
+        </div>
+
+        <div class="music-player">
+            <div>
+                <b style="color: #ff4d6d;">نور عيني 🎵</b>
+                <div style="font-size: 0.8rem; color: #888;">الأغنية اللي بتوصفنا</div>
+            </div>
+            <audio id="bg-music" loop>
+                <source src="your-audio-file.mp3" type="audio/mpeg">
+            </audio>
+            <button class="btn" style="padding: 10px 20px;" onclick="toggleMusic()">تشغيل</button>
+        </div>
+
+        <div class="cards-grid">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">إنتي أجمل نعمة في حياتي ❤️</div>
+                    <div class="flip-card-back"><p>ربنا يخليكي ليا ياقلبي 😘</p></div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">وجودك بيخلي الدنيا منورة ✨</div>
+                    <div class="flip-card-back"><p>< ربنا يديمك في حياتي 🫶  /p></div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front"> ربنا يخليكي ليا ياحته من قلبي 😘🫂 </div>
+                    <div class="flip-card-back"><هفضل احبك طول عمري حتي لو مكنتيش ليا🥺🫶</p></div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">بموت فيكي يا بنوتتي 😘🫂 🎁</div>
+                    <div class="flip-card-back"><p>بحبك ياكتكوتتي 🥺🫶</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="final-message">
+            <h3 style="color: #ff4d6d;">ملكة قلبي.. ❤️</h3>
+            <p>
+                عايز أقولك إن كل كلمة كتبتها هنا وكل صورة حطيتها هي جزء صغير من اللي حاسه بيكي. إنتي مش بس حبيبتي، إنتي بنتي وصحبتي . هفضل دايماً جنبك، وهيفضل حبنا بيكبر كل يوم عن اللي قبله. ربنا يخليكي ليا يا أغلى من عمري.
+            </p>
+            <h4 style="color: #ffb3c6;">بحبك يا بنوتتي.. للأبد ❤️</h4>
+        </div>
+    </div>
+
+    <script>
+        // دالة إخفاء شاشة البداية وعرض المحتوى
+        function startExperience() {
+            document.getElementById('intro-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('intro-screen').classList.add('hidden');
+                let mainContent = document.getElementById('main-content');
+                mainContent.style.display = 'block';
+                setTimeout(() => {
+                    mainContent.style.opacity = '1';
+                }, 50);
+            }, 500);
+            
+            // تشغيل الأغنية تلقائياً (حسب سياسة المتصفح)
+            document.getElementById('bg-music').play().catch(e => console.log("المتصفح يمنع التشغيل التلقائي"));
+        }
+
+        // تشغيل وإيقاف الموسيقى
+        function toggleMusic() {
+            let audio = document.getElementById('bg-music');
+            if(audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        }
+
+        // إعداد العداد الزمني من تاريخ 12/11/2024
+        const startDate = new Date("2024-11-12T00:00:00").getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const difference = now - startDate;
+
+            const daysTotal = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const years = Math.floor(daysTotal / 365);
+            const months = Math.floor((daysTotal % 365) / 30);
+            const days = Math.floor((daysTotal % 365) % 30);
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("years").innerText = years;
+            document.getElementById("months").innerText = months;
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
